@@ -2,25 +2,26 @@
 type: quiz
 scope: common
 updated: 2026-11-30
+verified_against: linux-stable v7.3.7
 ---
 
 # 题库：提交队列、屏障、抢占与可观测
 
-来源批次：研究批次 1（2026-11-15）。行号已由我对上游源码复核（amdgpu_ring.c:169 mb() / :170 set_wptr；xe_guc_ct.c:992 与 :1031 xe_device_wmb）。
+来源批次：研究批次 1（2026-11-15）。行号已对 linux-stable v7.3.7 复核（amdgpu_ring.c: amdgpu_ring_commit() 起于 :169，mb() 在 :184，set_wptr 在 :185；xe_guc_ct.c:1029 xe_device_wmb）。
 
 ### SQ-01 为什么写 wptr / 门铃之前需要 mb()
 - 层级: L1
 - 评分点: ① wptr 是「发布」语义，不是普通寄存器写 ② 必须保证命令内容先全局可见 ③ 弱序架构与 IO 重排都会让你偶发丢命令 ④ 与中断无关，别把两者混为一谈
-- 标准答案: mb() 保证前序存储对设备可见后才敲门铃。证据：amdgpu_ring.c:169 mb(); :170 amdgpu_ring_set_wptr(ring)。writel 本身不提供这个顺序。
+- 标准答案: mb() 保证前序存储对设备可见后才敲门铃。证据：amdgpu_ring.c:184 mb(); :185 amdgpu_ring_set_wptr(ring)，两者在 amdgpu_ring_commit()（:169）内。writel 本身不提供这个顺序。
 - 追问: virtio 的等价写法是什么，为什么它用 virtio_store_mb 而不是 mb()？
-- 来源: https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c#L169
+- 来源: https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c#L184
 
 ### SQ-02 GuC CTB（主机→固件环）的提交顺序与溢出检测
 - 层级: L2
 - 评分点: ① 先写 buffer（头+payload）② 再 xe_device_wmb ③ 最后 desc_write 更新 tail ④ 溢出由固件回写 GUC_CTB_STATUS_OVERFLOW/UNDERFLOW
-- 标准答案: 顺序是 memcpy 到 H2G buffer → xe_device_wmb(xe)（xe_guc_ct.c:1031）→ desc_write(tail)。长度在 GUC_CTB_MSG_0_NUM_DWORDS，错误通过 descriptor 的 status 字段枚举，不是靠中断。
+- 标准答案: 顺序是 memcpy 到 H2G buffer → xe_device_wmb(xe)（xe_guc_ct.c:1029）→ desc_write(tail)。长度在 GUC_CTB_MSG_0_NUM_DWORDS，错误通过 descriptor 的 status 字段枚举，不是靠中断。
 - 追问: 如果固件没来得及消费，驱动侧应该看到什么现象，怎么区分「固件慢」和「环写满」？
-- 来源: https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/xe/xe_guc_ct.c#L1031
+- 来源: https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/xe/xe_guc_ct.c#L1029
 
 ### SQ-03 固件 5 秒不响应提交，怎么证明是固件挂死而不是队列写错
 - 层级: L3

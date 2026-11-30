@@ -35,3 +35,6 @@ updated: 2026-11-30
 | 加速器驱动准入门槛（需开源用户态） | https://lwn.net/Articles/870418/ | 2021-09-27 | LWN | 待入题库 |
 | ivpu UAPI（两代提交并存） | https://github.com/torvalds/linux/blob/master/include/uapi/drm/ivpu_accel.h | 持续 | 上游源码 | 已复核（:19 SUBMIT、:25/:27 CMDQ） |
 | rocket 提交路径 | https://github.com/torvalds/linux/blob/master/drivers/accel/rocket/rocket_job.c | 持续 | 上游源码 | 已复核（:193 deps、:248 push_job） |
+## 核对基准
+
+- 内核行号统一对 **linux-stable v7.3.7** 复核（2026-11-30）。换 tag 后除跑 `--check`，还需按新 tag 重核题卡里的 file:line。

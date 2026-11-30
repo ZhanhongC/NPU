@@ -2,6 +2,7 @@
 type: quiz
 scope: common
 updated: 2026-11-30
+verified_against: linux-stable v7.3.7
 ---
 
 # 题库：加速器框架与 UAPI
@@ -18,14 +19,14 @@ updated: 2026-11-30
 ### AF-02 为什么另立 accel，而不是复用 render node
 - 层级: L2
 - 评分点: ① 隔离的是 UAPI 面不是内核实现 ② DRIVER_COMPUTE_ACCEL 与 DRIVER_RENDER / DRIVER_MODESET 互斥 ③ 防止 GPU 用户态栈误用 accel 设备 ④ 内核侧仍共用 drm_minor / drm_gem / drm_sched
-- 标准答案: 目的是让加速器有一组不会被 GPU 生态假设污染的 UAPI 语义；内核实现完全复用 DRM core（drivers/accel/Kconfig 整段包在 if DRM 内，accel_core_init() 由 drm_core_init() 调用，见 drivers/gpu/drm/drm_drv.c:1286）。
+- 标准答案: 目的是让加速器有一组不会被 GPU 生态假设污染的 UAPI 语义；内核实现完全复用 DRM core（drivers/accel/Kconfig 整段包在 if DRM 内，accel_core_init() 由 drm_core_init() 调用，见 drivers/gpu/drm/drm_drv.c:1280）。
 - 追问: 如果某加速器既要 render 又要 compute，上游怎么处理？
 - 来源: https://lwn.net/Articles/867168/（2021-08-26）、https://lwn.net/Articles/915509/（2022-11-19）
 
 ### AF-03 同事说 drivers/accel 是独立于 DRM 的第二个子系统，用证据反驳
 - 层级: L3
 - 评分点: ① Kconfig 在 if DRM 内 ② accel_core_init 由 drm_core_init 调 ③ 共用 drm_minor_acquire 与 drm_ioctl ④ 2021 LWN 那场争论的结论是并入 DRM
-- 标准答案: 三条硬证据：drivers/accel/Kconfig 首行 if DRM；drm_drv.c:1286 调 accel_core_init；drm_accel.c:123 用 drm_minor_acquire(&accel_minors_xa, iminor(inode))。结论：目录独立，框架不独立。
+- 标准答案: 三条硬证据：drivers/accel/Kconfig 首行 if DRM；drm_drv.c:1280 调 accel_core_init；drm_accel.c:123 用 drm_minor_acquire(&accel_minors_xa, iminor(inode))。结论：目录独立，框架不独立。
 - 追问: 那为什么它还需要自己的 xarray 和 major，而不直接用 DRM 的 minor 空间？
 - 来源: 上游源码（2026-11 复核）
 

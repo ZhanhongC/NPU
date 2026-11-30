@@ -2,6 +2,7 @@
 type: quiz
 scope: common
 updated: 2026-11-30
+verified_against: linux-stable v7.3.7
 ---
 
 # 题库：开源 NPU/加速器驱动案例
@@ -46,7 +47,7 @@ updated: 2026-11-30
 ### OC-06 Gaudi 队列满或阻塞时如何避免死等
 - 层级: L3
 - 评分点: ① 先判空闲槽位再提交 ② 轮询 + 超时而不是纯阻塞 ③ completion 带 timeout ④ 超时走复位与 CS 超时上报
-- 标准答案: 提交前用 queue_free_slots() 判断，等待用 hl_poll_timeout_memory 带超时，最终以 completion 的 timeout 收口并上报，绝不允许无限阻塞在提交路径里。
+- 标准答案: 提交前用 queue_free_slots() 判断（hw_queue.c:31 定义，:136 使用），等待用 hl_poll_timeout_memory 带超时（调用点在 command_submission.c:1768），最终以 completion 的 timeout 收口并上报，绝不允许无限阻塞在提交路径里。
 - 追问: 为什么在提交路径里睡眠是危险的？中断上下文与非中断上下文各写多少行？
 - 来源: habanalabs/common/hw_queue.c
 
@@ -77,7 +78,7 @@ updated: 2026-11-30
 |---|---|
 | 内核只做上电/映射/提交，编译调度放用户态，ABI 面积最小 | rocket 文档 |
 | 环队列范式：写描述符+影子环 → 更新 pi → 敲门铃 | habanalabs/common/hw_queue.c |
-| 用 drm_sched 就别手写依赖，隐式 fence 交给框架 | rocket_job.c:193、ethosu_job.c |
+| 用 drm_sched 就别手写依赖，隐式 fence 交给框架 | rocket_job.c:169、ethosu_job.c |
 | 不用 drm_sched 就要自建超时与复位，并失去 dma_fence 互操作 | hl_cs 路径 |
 | 单 IOMMU domain 省掉 GPUVM，但牺牲 per-VM 隔离 | rocket_gem.c |
 | 调度粒度选 ctx 而不是核，才可能多租户 | aie2_ctx.c |
