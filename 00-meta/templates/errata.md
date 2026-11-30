@@ -1,4 +1,5 @@
 ---
+type: errata
 id: errata-<平台>-<编号>
 scope: vendor
 platform: vendor:<型号>

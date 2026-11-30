@@ -1,3 +1,9 @@
+---
+type: plan
+scope: common
+updated: 2026-11-30
+---
+
 # 学习计划（当前有效）
 
 ## 确定性安排

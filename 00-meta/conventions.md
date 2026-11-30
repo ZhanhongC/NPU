@@ -39,3 +39,10 @@
 - 涉及自研的条目只写公开可类比的机制（开源驱动、厂商公开文档、论文里的做法），具体数值留空并标「私有，不记录」。
 - 本仓库是公开仓库（GitHub 匿名可读 200），每一条都按「会被外人看到」的标准写。
 - 学习与交流内容见 [90-learn/README.md](../90-learn/README.md)，同样只收公开信息。
+
+## 7. 元数据与 agent 可读
+
+- 每个条目必须有 front-matter：`type`（枚举见 [AGENTS.md](../AGENTS.md) 第 2 节）、`scope`、`updated`。`type` 是唯一必填的结构字段，也是索引分组的依据。
+- 引用上游源码（内核、固件、SDK）时写 `verified_against: <tag 或 commit>`；没有版本锚定的 `file:line` 一个 merge window 就失效。
+- `AGENTS.md` 是给 AI 助手与脚本的入口，`llms.txt` 由脚本生成（勿手改）。
+- 改完跑 `python3 00-meta/scripts/index.py --check`：校验元数据枚举、相对链接是否存在、生成的 INDEX/llms 是否同步。CI 每次 push 跑同一条。

@@ -1,4 +1,5 @@
 ---
+type: case
 id: YYYY-MM-DD-<module>-<keyword>
 scope: linux            # linux | rtos | both
 platform: self          # self | vendor:<型号>

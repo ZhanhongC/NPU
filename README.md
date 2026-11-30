@@ -34,5 +34,6 @@
 
 ## 维护
 
-- 重新生成索引：`python3 00-meta/scripts/index.py`
+- 重新生成索引与 llms.txt：`python3 00-meta/scripts/index.py`
+- 校验（元数据 / 断链 / 生成物同步）：`python3 00-meta/scripts/index.py --check`
 - 规则见 `00-meta/conventions.md`；违反五条硬约定的条目不算完成。

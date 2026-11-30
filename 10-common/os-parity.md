@@ -1,3 +1,9 @@
+---
+type: reference
+scope: common
+updated: 2026-11-30
+---
+
 # Linux 与 RTOS 双栈对照表
 
 同一个硬件动作，两个栈的做法与陷阱。**新发现差异就在这里加一行**，这是本库最高频查询的一页。

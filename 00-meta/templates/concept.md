@@ -1,4 +1,5 @@
 ---
+type: concept
 id: <topic>
 scope: common           # common | linux | rtos
 platform: ""            # 平台私有事实才填

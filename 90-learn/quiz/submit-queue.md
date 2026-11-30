@@ -1,3 +1,9 @@
+---
+type: quiz
+scope: common
+updated: 2026-11-30
+---
+
 # 题库：提交队列、屏障、抢占与可观测
 
 来源批次：研究批次 1（2026-11-15）。行号已由我对上游源码复核（amdgpu_ring.c:169 mb() / :170 set_wptr；xe_guc_ct.c:992 与 :1031 xe_device_wmb）。

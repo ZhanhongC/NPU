@@ -1,3 +1,9 @@
+---
+type: reference
+scope: common
+updated: 2026-11-30
+---
+
 # 术语与缩写
 
 只收会混淆或跨栈语义不同的词。新增时按组插入。

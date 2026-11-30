@@ -1,4 +1,5 @@
 ---
+type: explanation
 id: cmd-submission
 scope: linux
 platform: ""
@@ -54,8 +55,8 @@ tags: [doorbell, ioctl, fence, irq, dma]
 
 ## 相关
 
-- [uapi-contracts.md](uapi-contracts.md) — 错误码到底谁返回（待写）
-- [mm.md](mm.md) — IOVA / IOMMU / cache 维护方向（待写）
+- `uapi-contracts.md` — 错误码到底谁返回（待写，见 70-gaps.md）
+- `mm.md` — IOVA / IOMMU / cache 维护方向（待写，见 70-gaps.md）
 - [debug-playbook.md](../10-common/debug-playbook.md) — 提交卡住时的取证顺序
 
 ## 待填清单（填完删掉本节）

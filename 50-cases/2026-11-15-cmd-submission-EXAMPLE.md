@@ -1,4 +1,5 @@
 ---
+type: case
 id: 2026-11-15-cmd-submission-example
 scope: both
 platform: self

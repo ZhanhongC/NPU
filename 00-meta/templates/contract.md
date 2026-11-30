@@ -1,4 +1,5 @@
 ---
+type: contract
 id: <interface>
 scope: linux            # linux | rtos
 platform: ""
