@@ -1,0 +1,21 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "payload/runtime/memories.json": "e70ce485069fda7b8ef93b6df9c192817bcbe579b8aba0e04aa6788c6ab81fe4",
+    "payload/runtime/USER.md": "b3095d49232fa21550a484a3dcf1e1cc76983b1c58f2521f1bbfe69669d746a6",
+    "payload/runtime/MEMORY.md": "e3fa7707ff48be0c74daad22ca6315ea9dfad51687b4201baa5c6dd3dc6d736f",
+    "payload/documents/index.json": "3ff022ed7e0e4e0924c80c926fb3955b1104aaa64c7d767b6d357cbd40810fe1",
+    "payload/documents/active/npu-v0-2-209358b1.md": "d570b27b63c626ff3ad19a006f34cc7e5fdcfbc94a2f2f425ccaae80ffd11aa5",
+    "payload/documents/active/npu-github-ssh-over-443-pat-acfff5ae.md": "36e0e6e1a054be722240844544c5685e12cbdd57cab501838f9f9a002ed10735",
+    "payload/documents/active/npu-v0-3-d15e154b.md": "d729ceaaecb312db7b5831e9dbbee70fe4694da2904201b4850ec0ca0937a6be",
+    "payload/documents/active/macos-tcc-dsh-3e84ecb3.md": "1b6e5868bf737dacf85a7f68a1fb78a2c3fd4c3dba4064fcc0d8aa0cd882b728",
+    "payload/documents/active/wi-fi-1000m-744-883-mbps-m5-macbook-be5100-pro-63756dc3.md": "ee3a8ca9c024db5da5510eb3ea01ff7721e9c40ec18f5cf3c1a13e126dd80f29",
+    "payload/documents/active/aerial-skyworth-0022fbd1.md": "45fe81f24486a216ea4b94e6f06f74a20ed5090b0a6d78f4154d589843a9d73d",
+    "payload/documents/active/8r710-a7f-aerial-cleanyourtv-a745c3df.md": "f4d971d60827e0b74dfb74f385136c751c16ba50432173b61e4ef162323d9a88",
+    "payload/documents/active/dsh-dsh-tui-0-20-1-2026-11-25-a5754e10.md": "f7cd53da5d6894fdb3652a94d6c933ac7356223a84270b651bd8ed520594496f",
+    "payload/documents/active/8r710-a7f-app-gms-aerial-b7eddd06.md": "c18d8fc157d67c2ed00de5017b26ea5924a67aa98e959bf0323e109d78fe20e2",
+    "payload/documents/active/dsh-macos-alpha-3-alpha-2-fe9ca103.md": "3887ccea8efb4a98bb6171ec3c5212a4c998655db90221a3817d67d120583a2c",
+    "payload/documents/active/dsh-linxin666-dsh-agents-dsh-liangshen-bundle-0--a8d4e4a6.md": "dc8570a55ef682b6c209147e4ac3994cd6d97f444c8b90e26f5468ab83c9f02c",
+    "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
+  }
+}

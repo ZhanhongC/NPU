@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "content": "NPU 驱动工程师：同时维护自研与外购 NPU 的驱动，覆盖 Linux 内核态与 RTOS 两个栈；在 /Users/chen/NPU 建个人知识库（Markdown+Git，案例库为核心）。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-11-15T13:14:43.767Z",
+      "updated_at": "2026-11-15T13:14:43.767Z",
+      "origin": {
+        "machine": "74c6dc8d-e85d-4690-a7e4-6c0969816451",
+        "label": "chendeMacBook-Air.local",
+        "at": "2026-11-15T13:14:43.767Z"
+      }
+    },
+    {
+      "content": "用户是芯片 NPU 驱动开发工程师；平台同时包含自研与外购 NPU，驱动栈覆盖 Linux 与 RTOS。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-11-15T13:34:38.810Z",
+      "updated_at": "2026-11-15T13:34:38.810Z",
+      "origin": {
+        "machine": "74c6dc8d-e85d-4690-a7e4-6c0969816451",
+        "label": "chendeMacBook-Air.local",
+        "at": "2026-11-15T13:34:38.810Z"
+      }
+    },
+    {
+      "content": "知识库仓库 https://github.com/ZhanhongC/NPU（main），本地 /Users/chen/NPU；推送走 SSH over 443：origin=git@ssh.github.com:ZhanhongC/NPU.git，core.sshCommand 用 .keys/ 内密钥（.gitignore 已忽略），无需 PAT。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-11-15T14:12:33.160Z",
+      "updated_at": "2026-11-15T14:20:52.385Z",
+      "origin": {
+        "machine": "74c6dc8d-e85d-4690-a7e4-6c0969816451",
+        "label": "chendeMacBook-Air.local",
+        "at": "2026-11-15T14:20:52.385Z"
+      }
+    },
+    {
+      "content": "用户要求：自研 NPU 的寄存器/固件/时序等私有事实一律不入公开仓库；知识库定位转为学习提升——工作日他学习、我收集前沿素材；周末我出题考他、答不上来就教，再归纳入库；路线是先驱动，之后 NPU 算法部署与大模型。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-11-15T14:31:40.039Z",
+      "updated_at": "2026-11-15T14:31:40.039Z",
+      "origin": {
+        "machine": "74c6dc8d-e85d-4690-a7e4-6c0969816451",
+        "label": "chendeMacBook-Air.local",
+        "at": "2026-11-15T14:31:40.039Z"
+      }
+    },
+    {
+      "content": "学习节奏（用户定）：每周两个主题，周一给 A、周三给 B，周六上午「交流/头脑风暴」（不叫考核，可互相提问），周日只补错题；摸底已于 2026-11-30 以术语体检完成，此后按 roadmap 真实水位出题，不再按固定 L1/L2/L3 配额。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-11-15T14:38:49.430Z",
+      "updated_at": "2026-11-30T14:42:31.837Z",
+      "origin": {
+        "machine": "74c6dc8d-e85d-4690-a7e4-6c0969816451",
+        "label": "chendeMacBook-Air.local",
+        "at": "2026-11-30T14:42:31.837Z"
+      }
+    },
+    {
+      "content": "Homebrew 7.0.13-228-g2595f4b 已装在 /opt/homebrew（macOS 27.2.1 arm64，属主 chen:staff，无 sudo；官方 install.sh 不可用，改用 git 浅克隆 Homebrew/brew；PATH 由 ~/.zprofile 的 brew shellenv 提供，DSH 的 bash 工具需自行 export PATH）。关键坑：仓库里一个 tag 都没有时，update.sh 的 `if [[ \"${DIR}\" == \"${HOMEBREW_REPOSITORY}\" && -z \"$(git tag --list)\" ]]; then HOMEBREW_UPDATE_FORCE=1; fi` 会强制 `git fetch --tags` 拉全量历史，本机网速下必然卡死（表现为 brew update 长时间无输出）；补上 release tag（已拉到 7.0.14，共 546 个）后 brew update 3 秒完成 \"Already up-to-date.\"。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-11-17T13:22:56.222Z",
+      "updated_at": "2026-11-18T13:15:52.887Z",
+      "origin": {
+        "machine": "74c6dc8d-e85d-4690-a7e4-6c0969816451",
+        "label": "chendeMacBook-Air.local",
+        "at": "2026-11-18T13:15:52.887Z"
+      }
+    },
+    {
+      "content": "你好呀 👋 顺手翻了下仓库现状，先跟你对个账——**今天是 11-16，plan.md 里原定今晚的摸底**（15 题 L1×8/L2×5/L3×2，半小时内）。你选了改期，那就改到 **明天 11-17 上班后**，`90-learn/plan.md` 已经改好并提交了（`e804cac docs(learn): 摸底改到 11-17 上班后`）。 另外报一下弹药库校验结果，明天开测时不用现准备： | 项 | 状态 | |---|---| | 题库 | quiz/ 三个文件共 **27 道卡**（submit-queue 9、accel-framework 9、oss-driver-cases 9），抽 15 道够用 | | 题卡格式 | 层级/评分点/标准答案/追问/来源 五项齐全，符合 README 约定 | | 第 1 周双主题 | A=提交路径与门铃发布语义、B=同步原语与数据可见性，对应题号已列 | | roadmap 掌握度 | 全 0，等摸底填真实分布 —— 所以明晚那场的目的**不是打分，是把矩阵填对**，别紧张 | 明晚流程大概长这样：我按 L1→L2→L3 抽题、一题一段问，你打字说思路，答不动就说「过」，我记缺口不追问——半小时到点即收，判分和缺口我写进 `logs/2026-11-17.md` + `roadmap.md`。 一句提醒：题库里现在**没有 L3 卡的独立编号**（抽的 L3 得从各主题的 L2 卡里现场拔高），明晚我会拿 SQ-07~09 那批当 L3 用，你到时候别指望看到「L3-01」这种编号 😄 想现在就随便聊两句驱动里的坑也行，反正时间是你的。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-11-18T14:30:56.019Z",
+      "updated_at": "2026-11-18T14:30:56.019Z",
+      "origin": {
+        "machine": "74c6dc8d-e85d-4690-a7e4-6c0969816451",
+        "label": "chendeMacBook-Air.local",
+        "at": "2026-11-18T14:30:56.019Z"
+      }
+    },
+    {
+      "content": "回复格式（用户定）：默认「两行结论 + 证据」——先给两行结论，再给证据（file:line、命令输出、数值）；不要长表格与铺垫。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-18T14:41:34.120Z",
+      "updated_at": "2026-11-18T14:41:34.120Z",
+      "origin": {
+        "machine": "74c6dc8d-e85d-4690-a7e4-6c0969816451",
+        "label": "chendeMacBook-Air.local",
+        "at": "2026-11-18T14:41:34.120Z"
+      }
+    }
+  ]
+}
