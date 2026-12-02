@@ -1,9 +1,9 @@
 {
   "algorithm": "sha256",
   "files": {
-    "payload/runtime/memories.json": "e70ce485069fda7b8ef93b6df9c192817bcbe579b8aba0e04aa6788c6ab81fe4",
-    "payload/runtime/USER.md": "b3095d49232fa21550a484a3dcf1e1cc76983b1c58f2521f1bbfe69669d746a6",
-    "payload/runtime/MEMORY.md": "e3fa7707ff48be0c74daad22ca6315ea9dfad51687b4201baa5c6dd3dc6d736f",
+    "payload/runtime/memories.json": "df29cf527dad554a90127981b2e648d9810c18ebe139e025796726b0095aef57",
+    "payload/runtime/USER.md": "1e618a53294837ea319c67be74400db7bab6a07b92a83e8b612ed63c18889c66",
+    "payload/runtime/MEMORY.md": "9937c9b5e9342143e4aa72a1af26a5d04173aa8f04a0b1dfc060718d938ed12c",
     "payload/documents/index.json": "3ff022ed7e0e4e0924c80c926fb3955b1104aaa64c7d767b6d357cbd40810fe1",
     "payload/documents/active/npu-v0-2-209358b1.md": "d570b27b63c626ff3ad19a006f34cc7e5fdcfbc94a2f2f425ccaae80ffd11aa5",
     "payload/documents/active/npu-github-ssh-over-443-pat-acfff5ae.md": "36e0e6e1a054be722240844544c5685e12cbdd57cab501838f9f9a002ed10735",

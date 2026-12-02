@@ -2,6 +2,4 @@
 §
 Homebrew 7.0.13-228-g2595f4b 已装在 /opt/homebrew（macOS 27.2.1 arm64，属主 chen:staff，无 sudo；官方 install.sh 不可用，改用 git 浅克隆 Homebrew/brew；PATH 由 ~/.zprofile 的 brew shellenv 提供，DSH 的 bash 工具需自行 export PATH）。关键坑：仓库里一个 tag 都没有时，update.sh 的 `if [[ "${DIR}" == "${HOMEBREW_REPOSITORY}" && -z "$(git tag --list)" ]]; then HOMEBREW_UPDATE_FORCE=1; fi` 会强制 `git fetch --tags` 拉全量历史，本机网速下必然卡死（表现为 brew update 长时间无输出）；补上 release tag（已拉到 7.0.14，共 546 个）后 brew update 3 秒完成 "Already up-to-date."。
 §
-你好呀 👋 顺手翻了下仓库现状，先跟你对个账——**今天是 11-16，plan.md 里原定今晚的摸底**（15 题 L1×8/L2×5/L3×2，半小时内）。你选了改期，那就改到 **明天 11-17 上班后**，`90-learn/plan.md` 已经改好并提交了（`e804cac docs(learn): 摸底改到 11-17 上班后`）。 另外报一下弹药库校验结果，明天开测时不用现准备： | 项 | 状态 | |---|---| | 题库 | quiz/ 三个文件共 **27 道卡**（submit-queue 9、accel-framework 9、oss-driver-cases 9），抽 15 道够用 | | 题卡格式 | 层级/评分点/标准答案/追问/来源 五项齐全，符合 README 约定 | | 第 1 周双主题 | A=提交路径与门铃发布语义、B=同步原语与数据可见性，对应题号已列 | | roadmap 掌握度 | 全 0，等摸底填真实分布 —— 所以明晚那场的目的**不是打分，是把矩阵填对**，别紧张 | 明晚流程大概长这样：我按 L1→L2→L3 抽题、一题一段问，你打字说思路，答不动就说「过」，我记缺口不追问——半小时到点即收，判分和缺口我写进 `logs/2026-11-17.md` + `roadmap.md`。 一句提醒：题库里现在**没有 L3 卡的独立编号**（抽的 L3 得从各主题的 L2 卡里现场拔高），明晚我会拿 SQ-07~09 那批当 L3 用，你到时候别指望看到「L3-01」这种编号 😄 想现在就随便聊两句驱动里的坑也行，反正时间是你的。
-§
 回复格式（用户定）：默认「两行结论 + 证据」——先给两行结论，再给证据（file:line、命令输出、数值）；不要长表格与铺垫。
