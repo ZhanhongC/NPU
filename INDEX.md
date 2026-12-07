@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|
 | [50-cases/2026-11-15-cmd-submission-EXAMPLE.md](50-cases/2026-11-15-cmd-submission-EXAMPLE.md) | 2026-11-15 | cmd-submission | both | self | 已解决 | 推理偶发超时，doorbell 已写但完成中断未到（格式示例，请替换后删除本文件） |
 
-## 知识条目（17 条）
+## 知识条目（18 条）
 
 | 条目 | type | scope | platform | 日期 |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@
 | [90-learn/errors.md](90-learn/errors.md) | log | common |  | 2026-12-07 |
 | [90-learn/logs/2026-11-30.md](90-learn/logs/2026-11-30.md) | log | common |  | 2026-11-30 |
 | [90-learn/logs/2026-12-07.md](90-learn/logs/2026-12-07.md) | log | common |  | 2026-12-07 |
+| [90-learn/logs/2026-12-08.md](90-learn/logs/2026-12-08.md) | log | common |  | 2026-12-08 |
 | [90-learn/plan.md](90-learn/plan.md) | plan | common |  | 2026-12-07 |
 | [90-learn/quiz/accel-framework.md](90-learn/quiz/accel-framework.md) | quiz | common |  | 2026-11-30 |
 | [90-learn/quiz/oss-driver-cases.md](90-learn/quiz/oss-driver-cases.md) | quiz | common |  | 2026-11-30 |
