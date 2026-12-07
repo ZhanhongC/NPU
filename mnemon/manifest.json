@@ -2,7 +2,7 @@
   "format": "mnemonpack",
   "version": 1,
   "scope": "full",
-  "exportedAt": "2026-12-02T14:31:27.686Z",
+  "exportedAt": "2026-12-07T14:43:00.689Z",
   "source": {
     "plugin": "dsh-mnemon",
     "pluginVersion": "0.5.59"
@@ -21,9 +21,9 @@
     },
     {
       "component": "documents",
-      "files": 12,
-      "bytes": 71691,
-      "items": 11
+      "files": 13,
+      "bytes": 78137,
+      "items": 12
     },
     {
       "component": "memory-spaces",
@@ -36,7 +36,7 @@
     "channel": "git",
     "branch": "mnemon-sync",
     "subdir": "mnemon/",
-    "pushedAt": "2026-12-02T14:31:27.686Z",
+    "pushedAt": "2026-12-07T14:43:00.689Z",
     "machine": {
       "id": "74c6dc8d-e85d-4690-a7e4-6c0969816451",
       "label": "chendeMacBook-Air.local",
